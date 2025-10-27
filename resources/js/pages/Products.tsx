@@ -23,13 +23,15 @@ export default function Products({ products }) {
                                 key={p.id}
                                 className={`rounded-xl border p-4 ${!inStock ? 'opacity-60' : ''}`}
                             >
-                                {p.image_url && (
-                                    <img
-                                        src={p.image_url}
-                                        alt={p.name}
-                                        className="mb-3 rounded"
-                                    />
-                                )}
+                                <div className="h-48 mb-3 flex w-full items-center justify-center overflow-hidden rounded bg-gray-50">
+                                    {p.image_url && (
+                                        <img
+                                            src={p.image_url}
+                                            alt={p.name}
+                                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                                        />
+                                    )}
+                                </div>
                                 <h3 className="font-medium">{p.name}</h3>
                                 <p className="mb-2 text-sm text-gray-600">
                                     {p.description}
